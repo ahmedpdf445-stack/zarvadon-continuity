@@ -1,0 +1,13 @@
+{
+  "check": "export_integrity",
+  "archive": "evidence/raw/code-host-export.zip",
+  "pass": true,
+  "reasons": [
+    "4 members, 5135 bytes, 0.0 days old, opens as zip"
+  ],
+  "bytes": 5135,
+  "age_days": 0.0,
+  "sha256": "98d6e73e21cc4937ad77b7d8f0a049c520251c348440e94499033be054ce2906",
+  "format": "zip",
+  "members": 4
+}

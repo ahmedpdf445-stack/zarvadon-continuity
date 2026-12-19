@@ -1,0 +1,41 @@
+{
+  "check": "mail_delivery",
+  "pass": true,
+  "stage": "delivered",
+  "message_id": "<179768010135.1698.7512816253796314671@probe.zarvadon.continuity>",
+  "nonce": "2da8bcd806983bec",
+  "stages": [
+    {
+      "stage": "connect",
+      "code": 250
+    },
+    {
+      "stage": "ehlo",
+      "code": 250,
+      "detail": "localhost\nAUTH PLAIN LOGIN\n8BITMIME\nSIZE 10485760"
+    },
+    {
+      "stage": "auth",
+      "code": 250
+    },
+    {
+      "stage": "data",
+      "code": 250,
+      "detail": "refused={}"
+    }
+  ],
+  "latency_ms": 3.3,
+  "reasons": [
+    "the sending server accepted the probe (250)",
+    "the message was found in INBOX"
+  ],
+  "mailbox": "INBOX",
+  "found": [
+    "1"
+  ],
+  "attempts": 1,
+  "seconds": 0.0,
+  "relay": "local SMTP sink handed the accepted message to the local IMAP store",
+  "smtp_port": 37241,
+  "imap_port": 34217
+}
