@@ -1,0 +1,699 @@
+{
+  "inventory": "example-agency",
+  "simulation": true,
+  "scenarios": [
+    {
+      "id": "lock-cloud-prod",
+      "title": "AWS revokes cloud-prod",
+      "lock": [
+        "cloud-prod"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-code-host",
+      "title": "GitHub revokes code-host",
+      "lock": [
+        "code-host"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-dns-zone",
+      "title": "Cloudflare revokes dns-zone",
+      "lock": [
+        "dns-zone"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-domain-primary",
+      "title": "Namecheap revokes domain-primary",
+      "lock": [
+        "domain-primary"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-mail-primary",
+      "title": "Google Workspace revokes mail-primary",
+      "lock": [
+        "mail-primary"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-mail-secondary",
+      "title": "Migadu revokes mail-secondary",
+      "lock": [
+        "mail-secondary"
+      ],
+      "origin": "auto"
+    },
+    {
+      "id": "lock-payments",
+      "title": "Stripe revokes payments",
+      "lock": [
+        "payments"
+      ],
+      "origin": "auto"
+    }
+  ],
+  "aggregate": {
+    "before": {
+      "scenarios": 7,
+      "critical_assets_unrecoverable": 23,
+      "collateral_critical_lost": 16,
+      "critical_assets_affected": 23,
+      "scenarios_with_no_critical_loss": 2,
+      "mean_recovery_steps": 4.4,
+      "evidence_mix": {}
+    },
+    "plan_only": {
+      "scenarios": 7,
+      "critical_assets_unrecoverable": 23,
+      "collateral_critical_lost": 16,
+      "critical_assets_affected": 23,
+      "scenarios_with_no_critical_loss": 2,
+      "mean_recovery_steps": 4.4,
+      "evidence_mix": {}
+    },
+    "after": {
+      "scenarios": 7,
+      "critical_assets_unrecoverable": 9,
+      "collateral_critical_lost": 2,
+      "critical_assets_affected": 11,
+      "scenarios_with_no_critical_loss": 5,
+      "mean_recovery_steps": 3.4,
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario": "lock-cloud-prod",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "lost",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 2,
+      "events": [
+        "revoked: cloud-prod",
+        "lost: code-host cannot be shipped"
+      ],
+      "critical_affected": 2,
+      "critical_lost": 2,
+      "collateral_lost": 1,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-cloud-prod",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "lost",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 2,
+      "events": [
+        "revoked: cloud-prod",
+        "lost: code-host cannot be shipped"
+      ],
+      "critical_affected": 2,
+      "critical_lost": 2,
+      "collateral_lost": 1,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-cloud-prod",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "degraded",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 2,
+      "events": [
+        "revoked: cloud-prod",
+        "degraded: code-host deployable from an off-platform copy"
+      ],
+      "critical_affected": 2,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-code-host",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "locked",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: code-host"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-code-host",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "locked",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: code-host"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-code-host",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "locked",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: code-host"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-dns-zone",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "lost",
+        "dns-zone": "locked",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 8,
+      "events": [
+        "revoked: dns-zone",
+        "lost: domain-primary has no name without dns-zone",
+        "cascaded: mail-primary lost its only reset path (domain-primary)",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 6,
+      "critical_lost": 6,
+      "collateral_lost": 5,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-dns-zone",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "lost",
+        "dns-zone": "locked",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 8,
+      "events": [
+        "revoked: dns-zone",
+        "lost: domain-primary has no name without dns-zone",
+        "cascaded: mail-primary lost its only reset path (domain-primary)",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 6,
+      "critical_lost": 6,
+      "collateral_lost": 5,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-dns-zone",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "lost",
+        "dns-zone": "locked",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 3,
+      "events": [
+        "revoked: dns-zone",
+        "lost: domain-primary has no name without dns-zone",
+        "recovered: mail-primary (offplatform_credential)"
+      ],
+      "critical_affected": 2,
+      "critical_lost": 2,
+      "collateral_lost": 1,
+      "recovered": [
+        "mail-primary via offplatform_credential"
+      ],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-domain-primary",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "locked",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 7,
+      "events": [
+        "revoked: domain-primary",
+        "cascaded: mail-primary lost its only reset path (domain-primary)",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 5,
+      "critical_lost": 5,
+      "collateral_lost": 4,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-domain-primary",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "locked",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 7,
+      "events": [
+        "revoked: domain-primary",
+        "cascaded: mail-primary lost its only reset path (domain-primary)",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 5,
+      "critical_lost": 5,
+      "collateral_lost": 4,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-domain-primary",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "locked",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 2,
+      "events": [
+        "revoked: domain-primary",
+        "recovered: mail-primary (offplatform_credential)"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [
+        "mail-primary via offplatform_credential"
+      ],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-mail-primary",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "locked",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 7,
+      "events": [
+        "revoked: mail-primary",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "cascaded: domain-primary lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 5,
+      "critical_lost": 5,
+      "collateral_lost": 4,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-mail-primary",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "locked",
+        "dns-zone": "ok",
+        "cloud-prod": "locked",
+        "code-host": "locked",
+        "payments": "locked",
+        "appstore": "locked",
+        "ads": "lost"
+      },
+      "steps": 7,
+      "events": [
+        "revoked: mail-primary",
+        "cascaded: cloud-prod lost its only reset path (mail-primary)",
+        "cascaded: code-host lost its only reset path (mail-primary)",
+        "cascaded: payments lost its only reset path (mail-primary)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "cascaded: domain-primary lost its only reset path (mail-primary)",
+        "lost: ads unpaid and gone"
+      ],
+      "critical_affected": 5,
+      "critical_lost": 5,
+      "collateral_lost": 4,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-mail-primary",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "locked",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "locked",
+        "ads": "ok"
+      },
+      "steps": 10,
+      "events": [
+        "revoked: mail-primary",
+        "recovered: cloud-prod (offplatform_credential)",
+        "recovered: code-host (offplatform_credential)",
+        "recovered: payments (offplatform_credential)",
+        "cascaded: appstore lost its only reset path (mail-primary)",
+        "recovered: domain-primary (offplatform_credential)",
+        "recovered: cloud-prod (offplatform_credential)",
+        "recovered: code-host (offplatform_credential)",
+        "recovered: payments (offplatform_credential)",
+        "recovered: domain-primary (offplatform_credential)"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [
+        "cloud-prod via offplatform_credential",
+        "code-host via offplatform_credential",
+        "payments via offplatform_credential",
+        "domain-primary via offplatform_credential",
+        "cloud-prod via offplatform_credential",
+        "code-host via offplatform_credential",
+        "payments via offplatform_credential",
+        "domain-primary via offplatform_credential"
+      ],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-mail-secondary",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "locked",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: mail-secondary"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-mail-secondary",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "locked",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: mail-secondary"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-mail-secondary",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "locked",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "ok",
+        "code-host": "ok",
+        "payments": "ok",
+        "appstore": "ok",
+        "ads": "ok"
+      },
+      "steps": 1,
+      "events": [
+        "revoked: mail-secondary"
+      ],
+      "critical_affected": 1,
+      "critical_lost": 1,
+      "collateral_lost": 0,
+      "recovered": [],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    },
+    {
+      "scenario": "lock-payments",
+      "phase": "before",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "lost",
+        "code-host": "lost",
+        "payments": "locked",
+        "appstore": "lost",
+        "ads": "lost"
+      },
+      "steps": 5,
+      "events": [
+        "revoked: payments",
+        "lost: ads unpaid and gone",
+        "lost: cloud-prod unpaid and gone",
+        "lost: appstore unpaid and gone",
+        "lost: code-host cannot be shipped"
+      ],
+      "critical_affected": 3,
+      "critical_lost": 3,
+      "collateral_lost": 2,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-payments",
+      "phase": "plan_only",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "lost",
+        "code-host": "lost",
+        "payments": "locked",
+        "appstore": "lost",
+        "ads": "lost"
+      },
+      "steps": 5,
+      "events": [
+        "revoked: payments",
+        "lost: ads unpaid and gone",
+        "lost: cloud-prod unpaid and gone",
+        "lost: appstore unpaid and gone",
+        "lost: code-host cannot be shipped"
+      ],
+      "critical_affected": 3,
+      "critical_lost": 3,
+      "collateral_lost": 2,
+      "recovered": [],
+      "evidence_mix": {}
+    },
+    {
+      "scenario": "lock-payments",
+      "phase": "after",
+      "statuses": {
+        "mail-primary": "ok",
+        "mail-secondary": "ok",
+        "domain-primary": "ok",
+        "dns-zone": "ok",
+        "cloud-prod": "lost",
+        "code-host": "degraded",
+        "payments": "locked",
+        "appstore": "lost",
+        "ads": "lost"
+      },
+      "steps": 5,
+      "events": [
+        "revoked: payments",
+        "lost: ads unpaid and gone",
+        "lost: cloud-prod unpaid and gone",
+        "lost: appstore unpaid and gone",
+        "degraded: code-host deployable from an off-platform copy"
+      ],
+      "critical_affected": 3,
+      "critical_lost": 2,
+      "collateral_lost": 1,
+      "recovered": [],
+      "evidence_mix": {
+        "fixture": 6,
+        "test-double": 1
+      }
+    }
+  ]
+}

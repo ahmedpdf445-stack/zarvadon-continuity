@@ -1,0 +1,159 @@
+{
+  "seconds": 2.4,
+  "evidence_controls": 7,
+  "evidence_sources": {
+    "test-double": 1,
+    "fixture": 6
+  },
+  "before": {
+    "scenarios": 7,
+    "critical_assets_unrecoverable": 23,
+    "collateral_critical_lost": 16,
+    "critical_assets_affected": 23,
+    "scenarios_with_no_critical_loss": 2,
+    "mean_recovery_steps": 4.4,
+    "evidence_mix": {}
+  },
+  "plan_only": {
+    "scenarios": 7,
+    "critical_assets_unrecoverable": 23,
+    "collateral_critical_lost": 16,
+    "critical_assets_affected": 23,
+    "scenarios_with_no_critical_loss": 2,
+    "mean_recovery_steps": 4.4,
+    "evidence_mix": {}
+  },
+  "after": {
+    "scenarios": 7,
+    "critical_assets_unrecoverable": 9,
+    "collateral_critical_lost": 2,
+    "critical_assets_affected": 11,
+    "scenarios_with_no_critical_loss": 5,
+    "mean_recovery_steps": 3.4,
+    "evidence_mix": {
+      "fixture": 6,
+      "test-double": 1
+    }
+  },
+  "cases": {
+    "case-billing-mail": {
+      "before": {
+        "scenarios": 4,
+        "critical_assets_unrecoverable": 10,
+        "collateral_critical_lost": 6,
+        "critical_assets_affected": 10,
+        "scenarios_with_no_critical_loss": 2,
+        "mean_recovery_steps": 3.0,
+        "evidence_mix": {}
+      },
+      "plan_only": {
+        "scenarios": 4,
+        "critical_assets_unrecoverable": 10,
+        "collateral_critical_lost": 6,
+        "critical_assets_affected": 10,
+        "scenarios_with_no_critical_loss": 2,
+        "mean_recovery_steps": 3.0,
+        "evidence_mix": {}
+      },
+      "after": {
+        "scenarios": 4,
+        "critical_assets_unrecoverable": 10,
+        "collateral_critical_lost": 6,
+        "critical_assets_affected": 10,
+        "scenarios_with_no_critical_loss": 2,
+        "mean_recovery_steps": 3.0,
+        "evidence_mix": {}
+      }
+    },
+    "case-registrar": {
+      "before": {
+        "scenarios": 3,
+        "critical_assets_unrecoverable": 6,
+        "collateral_critical_lost": 3,
+        "critical_assets_affected": 6,
+        "scenarios_with_no_critical_loss": 1,
+        "mean_recovery_steps": 2.0,
+        "evidence_mix": {}
+      },
+      "plan_only": {
+        "scenarios": 3,
+        "critical_assets_unrecoverable": 6,
+        "collateral_critical_lost": 3,
+        "critical_assets_affected": 6,
+        "scenarios_with_no_critical_loss": 1,
+        "mean_recovery_steps": 2.0,
+        "evidence_mix": {}
+      },
+      "after": {
+        "scenarios": 3,
+        "critical_assets_unrecoverable": 6,
+        "collateral_critical_lost": 3,
+        "critical_assets_affected": 6,
+        "scenarios_with_no_critical_loss": 1,
+        "mean_recovery_steps": 2.0,
+        "evidence_mix": {}
+      }
+    }
+  },
+  "discrimination": [
+    {
+      "check": "mail_delivery",
+      "expected": "fail",
+      "observed": "fail",
+      "detail": "confirmation step against a Message-ID that was never sent"
+    },
+    {
+      "check": "dns_failover",
+      "expected": "authoritative server passes, recursive resolver fails",
+      "observed": "authoritative=pass, recursive=fail",
+      "detail": "elliott.ns.cloudflare.com -> 108.162.195.228 vs 8.8.8.8"
+    },
+    {
+      "check": "recovery_kit",
+      "expected": "fail",
+      "observed": "fail",
+      "detail": "incomplete kit: missing=3, incomplete=2"
+    },
+    {
+      "check": "export_integrity",
+      "expected": "fail",
+      "observed": "fail",
+      "detail": "zero-byte file named like an export"
+    }
+  ],
+  "live_checks": {
+    "domains": [
+      {
+        "domain": "example.com",
+        "resolves": true,
+        "ns_operators": 1,
+        "dns_diversity": false
+      },
+      {
+        "domain": "github.com",
+        "resolves": true,
+        "ns_operators": 5,
+        "dns_diversity": true
+      },
+      {
+        "domain": "cloudflare.com",
+        "resolves": true,
+        "ns_operators": 1,
+        "dns_diversity": false
+      }
+    ],
+    "tls": [
+      {
+        "host": "example.com",
+        "days_left": 65,
+        "pass": true
+      },
+      {
+        "host": "github.com",
+        "days_left": 39,
+        "pass": true
+      }
+    ]
+  },
+  "out_dir": "evidence"
+}

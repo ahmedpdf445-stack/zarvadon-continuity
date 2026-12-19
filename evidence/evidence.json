@@ -1,0 +1,68 @@
+{
+  "generated": "2026-12-19T11:35:03Z",
+  "entries": {
+    "mail-primary--secondary_mail_route": {
+      "pass": true,
+      "check": "mail_delivery",
+      "source": "test-double",
+      "target": "local SMTP + IMAP doubles",
+      "evidence": "raw/mail_delivery-mail-primary-secondary_mail_route.json",
+      "summary": "the sending server accepted the probe (250); the message was found in INBOX",
+      "recorded_at": "2026-12-19T11:35:01Z"
+    },
+    "mail-primary--offplatform_credential": {
+      "pass": true,
+      "check": "recovery_kit",
+      "source": "fixture",
+      "target": "fixtures/kit.example.json",
+      "evidence": "raw/recovery_kit-mail-primary-offplatform_credential.json",
+      "summary": "mail-primary is covered by the kit with a username and a secret reference",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    },
+    "domain-primary--offplatform_credential": {
+      "pass": true,
+      "check": "recovery_kit",
+      "source": "fixture",
+      "target": "fixtures/kit.example.json",
+      "evidence": "raw/recovery_kit-domain-primary-offplatform_credential.json",
+      "summary": "domain-primary is covered by the kit with a username and a secret reference",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    },
+    "cloud-prod--offplatform_credential": {
+      "pass": true,
+      "check": "recovery_kit",
+      "source": "fixture",
+      "target": "fixtures/kit.example.json",
+      "evidence": "raw/recovery_kit-cloud-prod-offplatform_credential.json",
+      "summary": "cloud-prod is covered by the kit with a username and a secret reference",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    },
+    "code-host--offplatform_credential": {
+      "pass": true,
+      "check": "recovery_kit",
+      "source": "fixture",
+      "target": "fixtures/kit.example.json",
+      "evidence": "raw/recovery_kit-code-host-offplatform_credential.json",
+      "summary": "code-host is covered by the kit with a username and a secret reference",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    },
+    "payments--offplatform_credential": {
+      "pass": true,
+      "check": "recovery_kit",
+      "source": "fixture",
+      "target": "fixtures/kit.example.json",
+      "evidence": "raw/recovery_kit-payments-offplatform_credential.json",
+      "summary": "payments is covered by the kit with a username and a secret reference",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    },
+    "code-host--export_backup": {
+      "pass": true,
+      "check": "export_integrity",
+      "source": "fixture",
+      "target": "raw/code-host-export.zip",
+      "evidence": "raw/export_integrity-code-host-export_backup.json",
+      "summary": "4 members, 5135 bytes, 0.0 days old, opens as zip",
+      "recorded_at": "2026-12-19T11:35:03Z"
+    }
+  }
+}

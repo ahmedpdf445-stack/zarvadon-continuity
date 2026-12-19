@@ -1,0 +1,291 @@
+{
+  "dns": [
+    {
+      "check": "dns",
+      "domain": "example.com",
+      "resolvers": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "errors": [],
+      "per_resolver": {
+        "1.1.1.1": {
+          "rcode": 0,
+          "a": [
+            "104.20.23.154",
+            "172.66.147.243"
+          ],
+          "ttl": [
+            177,
+            177
+          ]
+        },
+        "8.8.8.8": {
+          "rcode": 0,
+          "a": [
+            "104.20.23.154",
+            "172.66.147.243"
+          ],
+          "ttl": [
+            300,
+            300
+          ]
+        }
+      },
+      "pass": false,
+      "reasons": [
+        "a single DNS operator serves the name; losing that account takes the name's resolution with it"
+      ],
+      "resolves": true,
+      "resolver_agreement": true,
+      "ns": [
+        "elliott.ns.cloudflare.com",
+        "hera.ns.cloudflare.com"
+      ],
+      "ns_operators": [
+        "cloudflare.com"
+      ],
+      "ns_operator_count": 1,
+      "ns_ip_networks": [
+        "108.162.0.0/16",
+        "162.159.0.0/16",
+        "172.64.0.0/16",
+        "173.245.0.0/16"
+      ],
+      "mx": [
+        "0 "
+      ],
+      "null_mx": false,
+      "mx_providers": [
+        "0"
+      ],
+      "spf": "v=spf1 -all",
+      "dmarc": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+      "caa": [],
+      "dns_diversity": false
+    },
+    {
+      "check": "dns",
+      "domain": "github.com",
+      "resolvers": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "errors": [],
+      "per_resolver": {
+        "1.1.1.1": {
+          "rcode": 0,
+          "a": [
+            "172.194.218.192"
+          ],
+          "ttl": [
+            26
+          ]
+        },
+        "8.8.8.8": {
+          "rcode": 0,
+          "a": [
+            "4.149.173.80"
+          ],
+          "ttl": [
+            60
+          ]
+        }
+      },
+      "pass": true,
+      "reasons": [
+        "5 independent DNS operators serve the name (awsdns-01.net, awsdns-21.co.uk, awsdns-32.org, awsdns-52.com, nsone.net)"
+      ],
+      "resolves": true,
+      "resolver_agreement": false,
+      "ns": [
+        "dns1.p08.nsone.net",
+        "dns2.p08.nsone.net",
+        "dns3.p08.nsone.net",
+        "dns4.p08.nsone.net",
+        "ns-1283.awsdns-32.org",
+        "ns-1707.awsdns-21.co.uk",
+        "ns-421.awsdns-52.com",
+        "ns-520.awsdns-01.net"
+      ],
+      "ns_operators": [
+        "awsdns-01.net",
+        "awsdns-21.co.uk",
+        "awsdns-32.org",
+        "awsdns-52.com",
+        "nsone.net"
+      ],
+      "ns_operator_count": 5,
+      "ns_ip_networks": [
+        "198.51.0.0/16",
+        "205.251.0.0/16"
+      ],
+      "mx": [
+        "0 github-com.mail.protection.outlook.com"
+      ],
+      "null_mx": false,
+      "mx_providers": [
+        "outlook.com"
+      ],
+      "spf": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+      "dmarc": "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1",
+      "caa": [
+        "0 issue \"digicert.com\"",
+        "0 issue \"globalsign.com\"",
+        "0 issue \"letsencrypt.org\"",
+        "0 issue \"sectigo.com\"",
+        "0 issuewild \"digicert.com\"",
+        "0 issuewild \"letsencrypt.org\"",
+        "0 issuewild \"sectigo.com\""
+      ],
+      "dns_diversity": true
+    },
+    {
+      "check": "dns",
+      "domain": "cloudflare.com",
+      "resolvers": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "errors": [],
+      "per_resolver": {
+        "1.1.1.1": {
+          "rcode": 0,
+          "a": [
+            "104.16.132.229",
+            "104.16.133.229"
+          ],
+          "ttl": [
+            144,
+            144
+          ]
+        },
+        "8.8.8.8": {
+          "rcode": 0,
+          "a": [
+            "104.16.132.229",
+            "104.16.133.229"
+          ],
+          "ttl": [
+            73,
+            73
+          ]
+        }
+      },
+      "pass": false,
+      "reasons": [
+        "a single DNS operator serves the name; losing that account takes the name's resolution with it"
+      ],
+      "resolves": true,
+      "resolver_agreement": true,
+      "ns": [
+        "ns3.cloudflare.com",
+        "ns4.cloudflare.com",
+        "ns5.cloudflare.com",
+        "ns6.cloudflare.com",
+        "ns7.cloudflare.com"
+      ],
+      "ns_operators": [
+        "cloudflare.com"
+      ],
+      "ns_operator_count": 1,
+      "ns_ip_networks": [
+        "162.159.0.0/16"
+      ],
+      "mx": [
+        "10 mxa.global.inbound.cf-emailsecurity.net",
+        "10 mxb.global.inbound.cf-emailsecurity.net",
+        "5 mxa-canary.global.inbound.cf-emailsecurity.net",
+        "5 mxb-canary.global.inbound.cf-emailsecurity.net"
+      ],
+      "null_mx": false,
+      "mx_providers": [
+        "cf-emailsecurity.net"
+      ],
+      "spf": "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+      "dmarc": "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; rua=mailto:a1c47f179bc04efd8ee4dcd4d85dfc65@dmarc-reports.cloudflare.net,mailto:rua@cloudflare.com",
+      "caa": [
+        "0 iodef \"mailto:tls-abuse@cloudflare.com\"",
+        "0 issue \"comodoca.com\"",
+        "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
+        "0 issue \"letsencrypt.org\"",
+        "0 issue \"pki.goog; cansignhttpexchanges=yes\"",
+        "0 issue \"ssl.com\"",
+        "0 issuewild \"comodoca.com\"",
+        "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
+        "0 issuewild \"letsencrypt.org\"",
+        "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
+        "0 issuewild \"ssl.com\""
+      ],
+      "dns_diversity": false
+    }
+  ],
+  "tls": [
+    {
+      "check": "tls",
+      "host": "example.com",
+      "port": 443,
+      "pass": true,
+      "not_after": "Feb 22 23:53:08 2027 GMT",
+      "days_left": 65,
+      "issuer": "SSL Corporation",
+      "subject_cn": "example.com",
+      "san_count": 2,
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "reasons": [
+        "certificate expires in 65 day(s)"
+      ]
+    },
+    {
+      "check": "tls",
+      "host": "github.com",
+      "port": 443,
+      "pass": true,
+      "not_after": "Jan 27 23:59:59 2027 GMT",
+      "days_left": 39,
+      "issuer": "Sectigo Limited",
+      "subject_cn": "github.com",
+      "san_count": 2,
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "reasons": [
+        "certificate expires in 39 day(s)"
+      ]
+    }
+  ],
+  "dns_failover": [
+    {
+      "check": "dns_failover",
+      "domain": "example.com",
+      "nameservers": [
+        {
+          "ns": "108.162.195.228",
+          "authoritative": true,
+          "soa": "07656c6c696f7474026e730a636c6f7564666c617265c01403646e73c034905f1895000027100000096000093a8000000708",
+          "rcode": 0
+        }
+      ],
+      "answering_count": 1,
+      "pass": true,
+      "reasons": [
+        "1 of 1 candidate nameserver(s) served the zone"
+      ]
+    },
+    {
+      "check": "dns_failover",
+      "domain": "example.com",
+      "nameservers": [
+        {
+          "ns": "8.8.8.8",
+          "authoritative": false,
+          "soa": "07656c6c696f7474026e730a636c6f7564666c617265c01403646e73c034905f1895000027100000096000093a8000000708",
+          "rcode": 0
+        }
+      ],
+      "answering_count": 0,
+      "pass": false,
+      "reasons": [
+        "0 of 1 candidate nameserver(s) served the zone"
+      ]
+    }
+  ]
+}
