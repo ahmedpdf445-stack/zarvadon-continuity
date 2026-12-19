@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarvadon-continuity"
+version = "0.1.0"
+description = "Tested exit plans for platform dependencies: find the account whose loss stops the business, and prove the way out before it happens."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ZARVADON"}]
+dependencies = []
+
+[project.scripts]
+zarvadon-continuity = "zarvadon_continuity.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zarvadon_continuity*"]
