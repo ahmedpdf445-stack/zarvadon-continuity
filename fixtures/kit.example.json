@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "notes": "EXAMPLE recovery kit. secret_ref is a pointer into an offline password database, never the secret itself.",
+  "assets": {
+    "mail-primary": {"username": "admin@example.test", "secret_ref": "vault://work/mail-primary", "totp": true},
+    "domain-primary": {"username": "example", "secret_ref": "vault://work/registrar", "totp": true},
+    "cloud-prod": {"username": "root@example.test", "secret_ref": "vault://work/aws-root", "totp": true},
+    "payments": {"username": "acct_123", "secret_ref": "vault://work/stripe", "totp": true},
+    "code-host": {"username": "example-org", "secret_ref": "vault://work/github", "recovery_codes": "printed, envelope 3"}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "notes": "Public targets used to prove the network checks work and discriminate. No account is touched: DNS and TLS are read-only public data.",
+  "domains": ["example.com", "github.com", "cloudflare.com"],
+  "hosts": ["example.com", "github.com"]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "notes": "Deliberately incomplete: no entry for payments, and the code-host entry has no secret.",
+  "assets": {
+    "mail-primary": {"username": "admin@example.test", "secret_ref": "vault://work/mail-primary"},
+    "domain-primary": {"username": "example", "secret_ref": "vault://work/registrar"},
+    "cloud-prod": {"username": "root@example.test"},
+    "code-host": {"username": "example-org"}
+  }
+}

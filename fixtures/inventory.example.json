@@ -1,0 +1,38 @@
+{
+  "owner": "example-agency",
+  "notes": "EXAMPLE ONLY. A small studio's platform dependencies, invented to show the shape of a real inventory. Replace every row with your own.",
+  "assets": [
+    {"id": "mail-primary", "kind": "mail", "provider": "Google Workspace", "criticality": 5,
+     "notes": "billing mail; every password reset lands here"},
+    {"id": "mail-secondary", "kind": "mail", "provider": "Migadu", "criticality": 4,
+     "notes": "a second mailbox exists on a domain at a second registrar, but it is not wired as a recovery route anywhere"},
+    {"id": "domain-primary", "kind": "domain", "provider": "Namecheap", "criticality": 5,
+     "notes": "the product domain; the registrant contact is mail-primary"},
+    {"id": "dns-zone", "kind": "cloud", "provider": "Cloudflare", "criticality": 4,
+     "notes": "authoritative DNS for domain-primary"},
+    {"id": "cloud-prod", "kind": "cloud", "provider": "AWS", "criticality": 5,
+     "notes": "application hosting"},
+    {"id": "code-host", "kind": "code", "provider": "GitHub", "criticality": 4,
+     "notes": "source, CI, release artefacts"},
+    {"id": "payments", "kind": "payments", "provider": "Stripe", "criticality": 5,
+     "notes": "all revenue"},
+    {"id": "appstore", "kind": "appstore", "provider": "Apple Developer Program", "criticality": 3,
+     "notes": "mobile app distribution"},
+    {"id": "ads", "kind": "ads", "provider": "Meta Ads", "criticality": 2,
+     "notes": "paid acquisition"}
+  ],
+  "depends_on": [
+    {"from": "cloud-prod", "to": "mail-primary", "kind": "auth_recovery"},
+    {"from": "code-host", "to": "mail-primary", "kind": "auth_recovery"},
+    {"from": "payments", "to": "mail-primary", "kind": "auth_recovery"},
+    {"from": "appstore", "to": "mail-primary", "kind": "auth_recovery"},
+    {"from": "mail-primary", "to": "domain-primary", "kind": "auth_recovery"},
+    {"from": "domain-primary", "to": "mail-primary", "kind": "auth_recovery"},
+    {"from": "domain-primary", "to": "dns-zone", "kind": "dns"},
+    {"from": "ads", "to": "payments", "kind": "billing"},
+    {"from": "cloud-prod", "to": "payments", "kind": "billing"},
+    {"from": "appstore", "to": "payments", "kind": "billing"},
+    {"from": "code-host", "to": "cloud-prod", "kind": "deploy"}
+  ],
+  "controls": []
+}

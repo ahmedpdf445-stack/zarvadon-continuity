@@ -1,0 +1,17 @@
+{
+  "owner": "case-registrar",
+  "notes": "Reconstruction, not the poster's data. Built from the public post 'Wix refunded my com domain transfer, locked my account, and now claims ownership' (news.ycombinator.com/item?id=50962809, 103 points, 17 comments, 2026-12-19). The post says the domain was transferred in, the transaction refunded, the account blocked, and the registrar then disputed ownership.",
+  "assets": [
+    {"id": "domain-new", "kind": "domain", "provider": "Wix", "criticality": 5,
+     "notes": "domain transferred in, then the account was blocked"},
+    {"id": "mail", "kind": "mail", "provider": "Google Workspace", "criticality": 4,
+     "notes": "the registrant contact address"},
+    {"id": "site", "kind": "cloud", "provider": "Wix hosting", "criticality": 4,
+     "notes": "the site served on that domain"}
+  ],
+  "depends_on": [
+    {"from": "domain-new", "to": "mail", "kind": "auth_recovery"},
+    {"from": "site", "to": "domain-new", "kind": "dns"}
+  ],
+  "controls": []
+}

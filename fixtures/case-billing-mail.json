@@ -1,0 +1,24 @@
+{
+  "owner": "case-billing-mail",
+  "notes": "Reconstruction, not the poster's data. Built from the public Ask HN post 'Google disabled my company's billing mail out of the blue' (news.ycombinator.com/item?id=50936177, 767 points, 320 comments, 2026-12-17). The post says the billing mailbox was disabled, the SMS recovery loop was broken so no appeal was possible, and the recovery email did not help.",
+  "assets": [
+    {"id": "billing-mail", "kind": "mail", "provider": "Google Workspace", "criticality": 5,
+     "notes": "every subscription and bill lands here"},
+    {"id": "company-domain", "kind": "domain", "provider": "third-party registrar", "criticality": 4,
+     "notes": "registrant contact is billing-mail"},
+    {"id": "cloud", "kind": "cloud", "provider": "Google Cloud", "criticality": 4,
+     "notes": "production workloads"},
+    {"id": "payments", "kind": "payments", "provider": "payment processor", "criticality": 5,
+     "notes": "customer billing"},
+    {"id": "docs", "kind": "cloud", "provider": "Google Drive", "criticality": 3,
+     "notes": "contracts and invoices"}
+  ],
+  "depends_on": [
+    {"from": "company-domain", "to": "billing-mail", "kind": "auth_recovery"},
+    {"from": "billing-mail", "to": "company-domain", "kind": "auth_recovery"},
+    {"from": "cloud", "to": "billing-mail", "kind": "auth_recovery"},
+    {"from": "payments", "to": "billing-mail", "kind": "auth_recovery"},
+    {"from": "docs", "to": "billing-mail", "kind": "auth_recovery"}
+  ],
+  "controls": []
+}
